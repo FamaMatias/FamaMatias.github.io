@@ -233,6 +233,9 @@
   .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
   .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+  .lang-btn { width: auto; padding: 0 10px; font-family: var(--mono); font-size: 12.5px; font-weight: 600; gap: 0; display: inline-flex; align-items: center; }
+  .lang-btn b { color: var(--accent); }
+  .lang-btn span { color: var(--muted); }
 </style>
 </head>
 <body>
@@ -241,14 +244,15 @@
   <div class="wrap">
     <a href="#" class="brand">matias<span>.</span>fama<span>()</span></a>
     <div class="links" id="links">
-      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#sobre-mi" data-en="About">Sobre mí</a>
       <a href="#skills">Skills</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#experiencia">Experiencia</a>
-      <a href="#certificaciones">Certificaciones</a>
-      <a href="#contacto">Contacto</a>
+      <a href="#proyectos" data-en="Projects">Proyectos</a>
+      <a href="#experiencia" data-en="Experience">Experiencia</a>
+      <a href="#certificaciones" data-en="Certifications">Certificaciones</a>
+      <a href="#contacto" data-en="Contact">Contacto</a>
     </div>
     <div style="display:flex;gap:8px">
+      <button class="icon-btn lang-btn" id="lang" aria-label="Cambiar idioma / Change language"></button>
       <button class="icon-btn" id="theme" aria-label="Cambiar tema">☀</button>
       <button class="icon-btn menu-btn" id="menu" aria-label="Menú">☰</button>
     </div>
@@ -258,14 +262,14 @@
 <header class="hero">
   <div class="wrap">
     <div>
-      <span class="tag"><span class="dot"></span>Disponible para nuevos desafíos</span>
-      <h1>Hola, soy <span class="grad">Matías Famá</span></h1>
+      <span class="tag"><span class="dot"></span><span data-en="Open to new challenges">Disponible para nuevos desafíos</span></span>
+      <h1 data-en="Hi, I'm <span class=&quot;grad&quot;>Matías Famá</span>">Hola, soy <span class="grad">Matías Famá</span></h1>
       <p class="role">Senior QA Automation Engineer · SDET</p>
-      <p class="lead">Diseño frameworks de automatización y estrategias de testing para aplicaciones <strong>web, mobile, API y performance</strong>. Más de 4 años trabajando con equipos de banca, telecomunicaciones, educación y apuestas online.</p>
+      <p class="lead" data-en="I design automation frameworks and testing strategies for <strong>web, mobile, API and performance</strong>. 4+ years working with teams in banking, telecommunications, government, education and online betting.">Diseño frameworks de automatización y estrategias de testing para aplicaciones <strong>web, mobile, API y performance</strong>. Más de 4 años trabajando con equipos de banca, telecomunicaciones, educación y apuestas online.</p>
       <div class="cta">
-        <a class="btn primary" href="#proyectos">Ver proyectos →</a>
-        <a class="btn" href="assets/CV_Matias_Sebastian_Fama.pdf" download>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Descargar CV</a>
+        <a class="btn primary" href="#proyectos" data-en="View projects →">Ver proyectos →</a>
+        <a class="btn cv-link" href="assets/CV_Matias_Sebastian_Fama.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg><span data-en="Download CV">Descargar CV</span></a>
         <a class="btn" href="https://github.com/FamaMatias" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></svg>GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/famamatias" target="_blank" rel="noopener">
@@ -281,26 +285,26 @@
 
   <div class="wrap">
     <div class="stats">
-      <div class="stat reveal"><b data-count="4">0</b><span>años en QA Automation</span></div>
-      <div class="stat reveal"><b data-count="700">0</b><span>escenarios estables mantenidos</span></div>
-      <div class="stat reveal"><b data-count="65" data-suffix="%">0</b><span>menos tiempo de regresión</span></div>
-      <div class="stat reveal"><b data-count="100">0</b><span>casos E2E de flujo crítico</span></div>
+      <div class="stat reveal"><b data-count="4">0</b><span data-en="years in QA Automation">años en QA Automation</span></div>
+      <div class="stat reveal"><b data-count="700">0</b><span data-en="stable scenarios maintained">escenarios estables mantenidos</span></div>
+      <div class="stat reveal"><b data-count="65" data-suffix="%">0</b><span data-en="less regression time">menos tiempo de regresión</span></div>
+      <div class="stat reveal"><b data-count="100">0</b><span data-en="business-critical E2E cases">casos E2E de flujo crítico</span></div>
     </div>
   </div>
 </header>
 
 <section id="sobre-mi" class="alt">
   <div class="wrap about reveal">
-    <img class="avatar" src="https://avatars.githubusercontent.com/u/103033930?v=4" alt="Foto de Matías Famá">
+    <img class="avatar" src="https://avatars.githubusercontent.com/u/103033930?v=4" alt="Matías Famá">
     <div>
-      <span class="eyebrow">// sobre mí</span>
-      <h2>Calidad como parte del producto, no como último paso</h2>
-      <p>Soy <strong>QA Automation Engineer / SDET</strong> en Buenos Aires, Argentina. Diseño frameworks de automatización y mejoro la calidad de software en aplicaciones empresariales <strong>web, mobile y API</strong>, trabajando en equipos multidisciplinarios junto a Product Owners, desarrolladores y QA.</p>
-      <p>Equilibro <strong>automatización y testing exploratorio</strong> según las prioridades del negocio, aplicando estrategias de <strong>testing basado en riesgo</strong> para mejorar la calidad de cada release. Hoy también aplico <strong>IA</strong> (Claude, GitHub Copilot) para automatizar procesos de QA y performance.</p>
+      <span class="eyebrow" data-en="// about me">// sobre mí</span>
+      <h2 data-en="Quality as part of the product, not the last step">Calidad como parte del producto, no como último paso</h2>
+      <p data-en="I'm a <strong>QA Automation Engineer / SDET</strong> based in Buenos Aires, Argentina. I design automation frameworks and improve software quality across enterprise <strong>web, mobile and API</strong> applications, working in cross-functional teams with Product Owners, Developers and QA Engineers.">Soy <strong>QA Automation Engineer / SDET</strong> en Buenos Aires, Argentina. Diseño frameworks de automatización y mejoro la calidad de software en aplicaciones empresariales <strong>web, mobile y API</strong>, trabajando en equipos multidisciplinarios junto a Product Owners, desarrolladores y QA.</p>
+      <p data-en="I balance <strong>automation and exploratory testing</strong> according to business priorities, applying <strong>risk-based testing</strong> strategies to improve the quality of every release. I also apply <strong>AI</strong> (Claude, GitHub Copilot) to automate QA and performance processes.">Equilibro <strong>automatización y testing exploratorio</strong> según las prioridades del negocio, aplicando estrategias de <strong>testing basado en riesgo</strong> para mejorar la calidad de cada release. Hoy también aplico <strong>IA</strong> (Claude, GitHub Copilot) para automatizar procesos de QA y performance.</p>
       <div class="pill-row">
         <span class="pill">📍 Buenos Aires, Argentina</span>
         <span class="pill">🎓 ISTQB® CTFL</span>
-        <span class="pill">🗣 Español nativo · Inglés B2</span>
+        <span class="pill" data-en="🗣 Native Spanish · English B2">🗣 Español nativo · Inglés B2</span>
         <span class="pill">🔁 Scrum · Kanban · BDD · Shift Left</span>
       </div>
     </div>
@@ -309,19 +313,19 @@
 
 <section id="skills">
   <div class="wrap">
-    <span class="eyebrow">// stack técnico</span>
-    <h2>Herramientas con las que trabajo</h2>
-    <p class="sub">De la automatización de UI hasta la observabilidad de pruebas de carga, cubriendo todo el ciclo de calidad.</p>
+    <span class="eyebrow" data-en="// tech stack">// stack técnico</span>
+    <h2 data-en="Tools I work with">Herramientas con las que trabajo</h2>
+    <p class="sub" data-en="From UI automation to load-test observability, covering the whole quality cycle.">De la automatización de UI hasta la observabilidad de pruebas de carga, cubriendo todo el ciclo de calidad.</p>
     <div class="skills">
-      <div class="skill reveal"><h3><span class="ic">🖥</span>Automatización UI / BDD</h3><div class="chips"><span class="chip">Playwright</span><span class="chip">Serenity BDD (Screenplay)</span><span class="chip">Selenium</span><span class="chip">Cucumber + Gherkin</span><span class="chip">Lippia</span><span class="chip">Page Object</span></div></div>
-      <div class="skill reveal"><h3><span class="ic">🔌</span>Pruebas de API</h3><div class="chips"><span class="chip">REST Assured</span><span class="chip">Karate DSL</span><span class="chip">Postman</span><span class="chip">Newman</span><span class="chip">Pytest</span></div></div>
-      <div class="skill reveal"><h3><span class="ic">⚡</span>Performance & Observabilidad</h3><div class="chips"><span class="chip">JMeter</span><span class="chip">K6</span><span class="chip">Locust</span><span class="chip">Performance Center</span><span class="chip">Grafana</span></div></div>
+      <div class="skill reveal"><h3><span class="ic">🖥</span><span data-en="UI / BDD Automation">Automatización UI / BDD</span></h3><div class="chips"><span class="chip">Playwright</span><span class="chip">Serenity BDD (Screenplay)</span><span class="chip">Selenium</span><span class="chip">Cucumber + Gherkin</span><span class="chip">Lippia</span><span class="chip">Page Object</span></div></div>
+      <div class="skill reveal"><h3><span class="ic">🔌</span><span data-en="API Testing">Pruebas de API</span></h3><div class="chips"><span class="chip">REST Assured</span><span class="chip">Karate DSL</span><span class="chip">Postman</span><span class="chip">Newman</span><span class="chip">Pytest</span></div></div>
+      <div class="skill reveal"><h3><span class="ic">⚡</span><span data-en="Performance &amp; Observability">Performance &amp; Observabilidad</span></h3><div class="chips"><span class="chip">JMeter</span><span class="chip">K6</span><span class="chip">Locust</span><span class="chip">Performance Center</span><span class="chip">Grafana</span></div></div>
       <div class="skill reveal"><h3><span class="ic">📱</span>Mobile</h3><div class="chips"><span class="chip">Appium</span><span class="chip">Android Studio</span><span class="chip">BrowserStack</span></div></div>
-      <div class="skill reveal"><h3><span class="ic">🧑‍💻</span>Lenguajes</h3><div class="chips"><span class="chip">TypeScript</span><span class="chip">Java</span><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">PL/SQL</span></div></div>
-      <div class="skill reveal"><h3><span class="ic">🚀</span>CI/CD & Infraestructura</h3><div class="chips"><span class="chip">GitLab CI</span><span class="chip">Jenkins</span><span class="chip">Azure DevOps</span><span class="chip">GitHub Actions</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Linux</span></div></div>
-      <div class="skill reveal"><h3><span class="ic">🧩</span>Virtualización & datos</h3><div class="chips"><span class="chip">Parasoft Virtualize</span><span class="chip">Test data</span><span class="chip">SQL backend validation</span></div></div>
-      <div class="skill reveal"><h3><span class="ic">🤖</span>IA aplicada a testing</h3><div class="chips"><span class="chip">Claude</span><span class="chip">GitHub Copilot</span><span class="chip">Reportes HTML automáticos</span></div></div>
-      <div class="skill reveal"><h3><span class="ic">📋</span>Gestión & metodologías</h3><div class="chips"><span class="chip">Jira</span><span class="chip">Scrum</span><span class="chip">Kanban</span><span class="chip">Risk-Based Testing</span><span class="chip">Shift Left</span></div></div>
+      <div class="skill reveal"><h3><span class="ic">🧑‍💻</span><span data-en="Languages">Lenguajes</span></h3><div class="chips"><span class="chip">TypeScript</span><span class="chip">Java</span><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">PL/SQL</span></div></div>
+      <div class="skill reveal"><h3><span class="ic">🚀</span><span data-en="CI/CD &amp; Infrastructure">CI/CD &amp; Infraestructura</span></h3><div class="chips"><span class="chip">GitLab CI</span><span class="chip">Jenkins</span><span class="chip">Azure DevOps</span><span class="chip">GitHub Actions</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Linux</span></div></div>
+      <div class="skill reveal"><h3><span class="ic">🧩</span><span data-en="Virtualization &amp; data">Virtualización &amp; datos</span></h3><div class="chips"><span class="chip">Parasoft Virtualize</span><span class="chip">Test data</span><span class="chip">SQL backend validation</span></div></div>
+      <div class="skill reveal"><h3><span class="ic">🤖</span><span data-en="AI for Testing">IA aplicada a testing</span></h3><div class="chips"><span class="chip">Claude</span><span class="chip">GitHub Copilot</span><span class="chip" data-en="Automated HTML reports">Reportes HTML automáticos</span></div></div>
+      <div class="skill reveal"><h3><span class="ic">📋</span><span data-en="Management &amp; methodologies">Gestión &amp; metodologías</span></h3><div class="chips"><span class="chip">Jira</span><span class="chip">Scrum</span><span class="chip">Kanban</span><span class="chip">Risk-Based Testing</span><span class="chip">Shift Left</span></div></div>
     </div>
   </div>
 </section>
@@ -329,160 +333,160 @@
 <section id="proyectos" class="alt">
   <div class="wrap">
     <span class="eyebrow">// portfolio</span>
-    <h2>Challenges y proyectos</h2>
-    <p class="sub">Una selección de los challenges técnicos y proyectos de automatización que fui resolviendo. Cada uno tiene su código y cómo ejecutarlo en GitHub.</p>
+    <h2 data-en="Challenges &amp; projects">Challenges y proyectos</h2>
+    <p class="sub" data-en="A selection of the technical challenges and automation projects I've built. Each one has its code and run instructions on GitHub.">Una selección de los challenges técnicos y proyectos de automatización que fui resolviendo. Cada uno tiene su código y cómo ejecutarlo en GitHub.</p>
 
     <div class="filters" id="filters">
-      <button class="filter active" data-f="all">Todos</button>
-      <button class="filter" data-f="ui">UI / E2E</button>
-      <button class="filter" data-f="api">API</button>
-      <button class="filter" data-f="perf">Performance</button>
-      <button class="filter" data-f="manual">Funcional / Manual</button>
-      <button class="filter" data-f="logic">Lógica</button>
+      <button class="filter active" data-f="all"><span data-en="All">Todos</span></button>
+      <button class="filter" data-f="ui"><span>UI / E2E</span></button>
+      <button class="filter" data-f="api"><span>API</span></button>
+      <button class="filter" data-f="perf"><span>Performance</span></button>
+      <button class="filter" data-f="manual"><span data-en="Functional / Manual">Funcional / Manual</span></button>
+      <button class="filter" data-f="logic"><span data-en="Logic">Lógica</span></button>
     </div>
 
     <div class="projects">
       <article class="project reveal" data-cat="ui">
         <div class="p-top"><span class="badge b-ui">UI / E2E</span><span class="p-year">2025</span></div>
         <h3>Playwright + TypeScript · Login</h3>
-        <p>Suite de pruebas automatizadas del login de una aplicación financiera con arquitectura Page Object Model.</p>
-        <ul><li>Page Object Model con TypeScript tipado</li><li>Reportes HTML de Playwright</li><li>Pipeline con GitHub Actions</li></ul>
+        <p data-en="Automated test suite for the login of a financial application, built with a Page Object Model architecture.">Suite de pruebas automatizadas del login de una aplicación financiera con arquitectura Page Object Model.</p>
+        <ul><li data-en="Page Object Model with typed TypeScript">Page Object Model con TypeScript tipado</li><li data-en="Playwright HTML reports">Reportes HTML de Playwright</li><li data-en="GitHub Actions pipeline">Pipeline con GitHub Actions</li></ul>
         <div class="chips"><span class="chip">Playwright</span><span class="chip">TypeScript</span><span class="chip">GitHub Actions</span></div>
-        <div class="p-foot"><span class="p-year">PlaywrightWithTypescript</span><a href="https://github.com/FamaMatias/PlaywrightWithTypescript" target="_blank" rel="noopener">Ver código ↗</a></div>
+        <div class="p-foot"><span class="p-year">PlaywrightWithTypescript</span><a href="https://github.com/FamaMatias/PlaywrightWithTypescript" target="_blank" rel="noopener" data-en="View code ↗">Ver código ↗</a></div>
       </article>
 
       <article class="project reveal" data-cat="api">
         <div class="p-top"><span class="badge b-api">API</span><span class="p-year">2026</span></div>
         <h3>PetStore API · Karate DSL</h3>
-        <p>Automatización de la API pública de Swagger PetStore con Karate, incluyendo documento de conclusiones del análisis.</p>
-        <ul><li>Escenarios en Gherkin sobre Karate</li><li>Reporte karate-summary HTML</li><li>Conclusiones y hallazgos documentados</li></ul>
+        <p data-en="Automation of the public Swagger PetStore API with Karate, including a written conclusions document.">Automatización de la API pública de Swagger PetStore con Karate, incluyendo documento de conclusiones del análisis.</p>
+        <ul><li data-en="Gherkin scenarios on Karate">Escenarios en Gherkin sobre Karate</li><li data-en="karate-summary HTML report">Reporte karate-summary HTML</li><li data-en="Documented findings and conclusions">Conclusiones y hallazgos documentados</li></ul>
         <div class="chips"><span class="chip">Karate DSL</span><span class="chip">Java</span><span class="chip">Maven</span></div>
-        <div class="p-foot"><span class="p-year">petStore</span><a href="https://github.com/FamaMatias/petStore" target="_blank" rel="noopener">Ver código ↗</a></div>
+        <div class="p-foot"><span class="p-year">petStore</span><a href="https://github.com/FamaMatias/petStore" target="_blank" rel="noopener" data-en="View code ↗">Ver código ↗</a></div>
       </article>
 
       <article class="project reveal" data-cat="perf">
         <div class="p-top"><span class="badge b-perf">Performance</span><span class="p-year">2026</span></div>
-        <h3>FakeStoreAPI · Login con K6</h3>
-        <p>Prueba de performance del endpoint de login con datos parametrizados desde CSV y distintos perfiles de carga.</p>
-        <ul><li>Perfiles de carga configurables (load test)</li><li>Credenciales data-driven desde CSV</li><li>Análisis de resultados y conclusiones</li></ul>
+        <h3 data-en="FakeStoreAPI · Login load test with K6">FakeStoreAPI · Login con K6</h3>
+        <p data-en="Performance test of the login endpoint with CSV-parameterized data and multiple load profiles.">Prueba de performance del endpoint de login con datos parametrizados desde CSV y distintos perfiles de carga.</p>
+        <ul><li data-en="Configurable load profiles">Perfiles de carga configurables (load test)</li><li data-en="Data-driven credentials from CSV">Credenciales data-driven desde CSV</li><li data-en="Results analysis and conclusions">Análisis de resultados y conclusiones</li></ul>
         <div class="chips"><span class="chip">K6</span><span class="chip">JavaScript</span></div>
-        <div class="p-foot"><span class="p-year">fakeStoreApi</span><a href="https://github.com/FamaMatias/fakeStoreApi" target="_blank" rel="noopener">Ver código ↗</a></div>
+        <div class="p-foot"><span class="p-year">fakeStoreApi</span><a href="https://github.com/FamaMatias/fakeStoreApi" target="_blank" rel="noopener" data-en="View code ↗">Ver código ↗</a></div>
       </article>
 
       <article class="project reveal" data-cat="api">
         <div class="p-top"><span class="badge b-api">API</span><span class="p-year">2025</span></div>
-        <h3>API de importación · Pytest</h3>
-        <p>Pruebas automatizadas de una API de importación de datos con validación contra base de datos.</p>
-        <ul><li>Configuración multi-ambiente (test / dev)</li><li>Validación en BD con consultas SQL parametrizadas</li><li>Estructura escalable con fixtures</li></ul>
+        <h3 data-en="Data import API · Pytest">API de importación · Pytest</h3>
+        <p data-en="Automated tests for a data import API, validated against the database.">Pruebas automatizadas de una API de importación de datos con validación contra base de datos.</p>
+        <ul><li data-en="Multi-environment config (test / dev)">Configuración multi-ambiente (test / dev)</li><li data-en="DB validation with parameterized SQL queries">Validación en BD con consultas SQL parametrizadas</li><li data-en="Scalable structure with fixtures">Estructura escalable con fixtures</li></ul>
         <div class="chips"><span class="chip">Python</span><span class="chip">Pytest</span><span class="chip">SQL</span></div>
-        <div class="p-foot"><span class="p-year">pytest_challenge</span><a href="https://github.com/FamaMatias/pytest_challenge" target="_blank" rel="noopener">Ver código ↗</a></div>
+        <div class="p-foot"><span class="p-year">pytest_challenge</span><a href="https://github.com/FamaMatias/pytest_challenge" target="_blank" rel="noopener" data-en="View code ↗">Ver código ↗</a></div>
       </article>
 
       <article class="project reveal" data-cat="ui">
         <div class="p-top"><span class="badge b-ui">UI / E2E</span><span class="p-year">2023</span></div>
         <h3>SauceDemo · Serenity BDD</h3>
-        <p>Challenge de automatización presentado a Crowdar: inicio de sesión y agregado de productos al carrito.</p>
-        <ul><li>BDD con Gherkin</li><li>Principios SOLID</li><li>Reportes de Serenity</li></ul>
+        <p data-en="Automation challenge submitted to Crowdar: login and adding products to the cart.">Challenge de automatización presentado a Crowdar: inicio de sesión y agregado de productos al carrito.</p>
+        <ul><li data-en="BDD with Gherkin">BDD con Gherkin</li><li data-en="SOLID principles">Principios SOLID</li><li data-en="Serenity reports">Reportes de Serenity</li></ul>
         <div class="chips"><span class="chip">Java</span><span class="chip">Serenity BDD</span><span class="chip">Gradle</span></div>
-        <div class="p-foot"><span class="p-year">sauceDemo</span><a href="https://github.com/FamaMatias/sauceDemo" target="_blank" rel="noopener">Ver código ↗</a></div>
+        <div class="p-foot"><span class="p-year">sauceDemo</span><a href="https://github.com/FamaMatias/sauceDemo" target="_blank" rel="noopener" data-en="View code ↗">Ver código ↗</a></div>
       </article>
 
       <article class="project reveal" data-cat="ui">
         <div class="p-top"><span class="badge b-ui">UI / E2E</span><span class="p-year">2023</span></div>
         <h3>Wappi · Serenity + Cucumber</h3>
-        <p>Automatización web de flujos de la aplicación Wappi con Serenity BDD y escenarios escritos en Gherkin.</p>
-        <ul><li>Cucumber + Gherkin</li><li>Reportes vivos de Serenity</li><li>Build con Maven</li></ul>
+        <p data-en="Web automation of the Wappi application flows with Serenity BDD and scenarios written in Gherkin.">Automatización web de flujos de la aplicación Wappi con Serenity BDD y escenarios escritos en Gherkin.</p>
+        <ul><li>Cucumber + Gherkin</li><li data-en="Serenity living documentation reports">Reportes vivos de Serenity</li><li data-en="Maven build">Build con Maven</li></ul>
         <div class="chips"><span class="chip">Java</span><span class="chip">Serenity BDD</span><span class="chip">Cucumber</span></div>
-        <div class="p-foot"><span class="p-year">WappiAutomation</span><a href="https://github.com/FamaMatias/WappiAutomation" target="_blank" rel="noopener">Ver código ↗</a></div>
+        <div class="p-foot"><span class="p-year">WappiAutomation</span><a href="https://github.com/FamaMatias/WappiAutomation" target="_blank" rel="noopener" data-en="View code ↗">Ver código ↗</a></div>
       </article>
 
       <article class="project reveal" data-cat="api">
         <div class="p-top"><span class="badge b-api">API</span><span class="p-year">2023</span></div>
         <h3>ReqRes API · Karate</h3>
-        <p>Automatización de endpoints GET, POST, PUT y DELETE de reqres.in: creación de usuario, login exitoso y fallido.</p>
-        <ul><li>4 endpoints cubiertos</li><li>Casos positivos y negativos</li><li>Reporte Cucumber</li></ul>
+        <p data-en="Automation of reqres.in GET, POST, PUT and DELETE endpoints: user creation, successful and failed login.">Automatización de endpoints GET, POST, PUT y DELETE de reqres.in: creación de usuario, login exitoso y fallido.</p>
+        <ul><li data-en="4 endpoints covered">4 endpoints cubiertos</li><li data-en="Positive and negative cases">Casos positivos y negativos</li><li data-en="Cucumber report">Reporte Cucumber</li></ul>
         <div class="chips"><span class="chip">Karate DSL</span><span class="chip">Java</span><span class="chip">Maven</span></div>
-        <div class="p-foot"><span class="p-year">QA-backend-automation-with-karate</span><a href="https://github.com/FamaMatias/QA-backend-automation-with-karate" target="_blank" rel="noopener">Ver código ↗</a></div>
+        <div class="p-foot"><span class="p-year">QA-backend-automation-with-karate</span><a href="https://github.com/FamaMatias/QA-backend-automation-with-karate" target="_blank" rel="noopener" data-en="View code ↗">Ver código ↗</a></div>
       </article>
 
       <article class="project reveal" data-cat="api">
         <div class="p-top"><span class="badge b-api">API</span><span class="p-year">2022</span></div>
         <h3>Conduit API · Karate</h3>
-        <p>Pruebas de backend sobre la API de Conduit (RealWorld): artículos, tags y autenticación de usuarios.</p>
-        <ul><li>Artículos, tags y auth</li><li>Escenarios BDD en Gherkin</li><li>Organización por dominio</li></ul>
+        <p data-en="Backend tests for the Conduit (RealWorld) API: articles, tags and user authentication.">Pruebas de backend sobre la API de Conduit (RealWorld): artículos, tags y autenticación de usuarios.</p>
+        <ul><li data-en="Articles, tags and auth">Artículos, tags y auth</li><li data-en="BDD scenarios in Gherkin">Escenarios BDD en Gherkin</li><li data-en="Organized by domain">Organización por dominio</li></ul>
         <div class="chips"><span class="chip">Karate DSL</span><span class="chip">Java</span></div>
-        <div class="p-foot"><span class="p-year">testBackEnd</span><a href="https://github.com/FamaMatias/testBackEnd" target="_blank" rel="noopener">Ver código ↗</a></div>
+        <div class="p-foot"><span class="p-year">testBackEnd</span><a href="https://github.com/FamaMatias/testBackEnd" target="_blank" rel="noopener" data-en="View code ↗">Ver código ↗</a></div>
       </article>
 
       <article class="project reveal" data-cat="api">
         <div class="p-top"><span class="badge b-api">API</span><span class="p-year">2022</span></div>
         <h3>PetStore · Postman + Newman</h3>
-        <p>Colección de Postman con environment y resultados de ejecución exportados para la tienda de mascotas.</p>
-        <ul><li>Colección y environment versionados</li><li>Ejecución por línea de comandos</li><li>Reporte de resultados</li></ul>
+        <p data-en="Postman collection with environment and exported run results for the pet store.">Colección de Postman con environment y resultados de ejecución exportados para la tienda de mascotas.</p>
+        <ul><li data-en="Versioned collection and environment">Colección y environment versionados</li><li data-en="Command-line execution">Ejecución por línea de comandos</li><li data-en="Results report">Reporte de resultados</li></ul>
         <div class="chips"><span class="chip">Postman</span><span class="chip">Newman</span></div>
-        <div class="p-foot"><span class="p-year">PetStore-proyect-with-postman</span><a href="https://github.com/FamaMatias/PetStore-proyect-with-postman" target="_blank" rel="noopener">Ver código ↗</a></div>
+        <div class="p-foot"><span class="p-year">PetStore-proyect-with-postman</span><a href="https://github.com/FamaMatias/PetStore-proyect-with-postman" target="_blank" rel="noopener" data-en="View code ↗">Ver código ↗</a></div>
       </article>
 
       <article class="project reveal" data-cat="manual">
-        <div class="p-top"><span class="badge b-manual">Funcional</span><span class="p-year">2022</span></div>
-        <h3>Prueba funcional completa</h3>
-        <p>Ejercicio de testing funcional de punta a punta: desde la historia de usuario hasta los casos de prueba.</p>
-        <ul><li>Plan de pruebas</li><li>User story del negocio</li><li>Casos de prueba en Gherkin</li></ul>
+        <div class="p-top"><span class="badge b-manual" data-en="Functional">Funcional</span><span class="p-year">2022</span></div>
+        <h3 data-en="End-to-end functional test">Prueba funcional completa</h3>
+        <p data-en="An end-to-end functional testing exercise: from the user story to the test cases.">Ejercicio de testing funcional de punta a punta: desde la historia de usuario hasta los casos de prueba.</p>
+        <ul><li data-en="Test plan">Plan de pruebas</li><li data-en="Business user story">User story del negocio</li><li data-en="Test cases in Gherkin">Casos de prueba en Gherkin</li></ul>
         <div class="chips"><span class="chip">Test Plan</span><span class="chip">Test Cases</span><span class="chip">Gherkin</span></div>
-        <div class="p-foot"><span class="p-year">PruebaFuncional</span><a href="https://github.com/FamaMatias/PruebaFuncional" target="_blank" rel="noopener">Ver repositorio ↗</a></div>
+        <div class="p-foot"><span class="p-year">PruebaFuncional</span><a href="https://github.com/FamaMatias/PruebaFuncional" target="_blank" rel="noopener" data-en="View repository ↗">Ver repositorio ↗</a></div>
       </article>
 
       <article class="project reveal" data-cat="logic">
-        <div class="p-top"><span class="badge b-logic">Lógica</span><span class="p-year">2022</span></div>
-        <h3>Display de 7 segmentos</h3>
-        <p>Ejercicio de lógica de programación en Java que imprime números en formato de display de 7 segmentos.</p>
-        <ul><li>Algoritmia y estructuras básicas</li><li>Proyecto Maven</li></ul>
+        <div class="p-top"><span class="badge b-logic" data-en="Logic">Lógica</span><span class="p-year">2022</span></div>
+        <h3 data-en="7-segment display">Display de 7 segmentos</h3>
+        <p data-en="Java programming logic exercise that prints numbers as a 7-segment display.">Ejercicio de lógica de programación en Java que imprime números en formato de display de 7 segmentos.</p>
+        <ul><li data-en="Algorithms and basic structures">Algoritmia y estructuras básicas</li><li data-en="Maven project">Proyecto Maven</li></ul>
         <div class="chips"><span class="chip">Java</span><span class="chip">Maven</span></div>
-        <div class="p-foot"><span class="p-year">logicTest</span><a href="https://github.com/FamaMatias/logicTest" target="_blank" rel="noopener">Ver código ↗</a></div>
+        <div class="p-foot"><span class="p-year">logicTest</span><a href="https://github.com/FamaMatias/logicTest" target="_blank" rel="noopener" data-en="View code ↗">Ver código ↗</a></div>
       </article>
     </div>
 
-    <div class="more"><a class="btn" href="https://github.com/FamaMatias?tab=repositories" target="_blank" rel="noopener">Ver todos los repositorios en GitHub ↗</a></div>
+    <div class="more"><a class="btn" href="https://github.com/FamaMatias?tab=repositories" target="_blank" rel="noopener" data-en="See all repositories on GitHub ↗">Ver todos los repositorios en GitHub ↗</a></div>
   </div>
 </section>
 
 <section id="experiencia">
   <div class="wrap">
-    <span class="eyebrow">// experiencia</span>
-    <h2>Trayectoria profesional</h2>
-    <p class="sub">Proyectos reales en sectores con alta exigencia de calidad.</p>
+    <span class="eyebrow" data-en="// experience">// experiencia</span>
+    <h2 data-en="Professional experience">Trayectoria profesional</h2>
+    <p class="sub" data-en="Real-world projects in industries with demanding quality standards.">Proyectos reales en sectores con alta exigencia de calidad.</p>
 
     <div class="timeline">
       <div class="job reveal"><div class="job-card">
-        <div class="job-head"><h3>Crowdar S.A.</h3><span class="when">Jun 2023 – Actualidad</span></div>
+        <div class="job-head"><h3>Crowdar S.A.</h3><span class="when" data-en="Jun 2023 – Present">Jun 2023 – Actualidad</span></div>
         <div class="job-role">Ssr / Senior QA Automation Engineer</div>
         <ul>
-          <li>Diseño de frameworks escalables con <b>Playwright (TypeScript)</b> y <b>Serenity BDD (Java)</b>, con componentes reutilizables.</li>
-          <li><b>Reducción del 65%</b> en el tiempo de regresión con pipelines programados en GitLab CI/CD y quality gates automáticos.</li>
-          <li>Recuperación de <b>500 escenarios</b> fuera de servicio y ampliación a <b>+700 escenarios estables</b>.</li>
-          <li>Tutor del curso “Basic Automation Testing” en Crowdar Academy.</li>
+          <li data-en="Designed scalable frameworks with <b>Playwright (TypeScript)</b> and <b>Serenity BDD (Java)</b>, with reusable components.">Diseño de frameworks escalables con <b>Playwright (TypeScript)</b> y <b>Serenity BDD (Java)</b>, con componentes reutilizables.</li>
+          <li data-en="<b>Reduced regression time by 65%</b> with scheduled GitLab CI/CD pipelines and automated quality gates."><b>Reducción del 65%</b> en el tiempo de regresión con pipelines programados en GitLab CI/CD y quality gates automáticos.</li>
+          <li data-en="Restored <b>500 broken scenarios</b> and expanded coverage to <b>700+ stable scenarios</b>.">Recuperación de <b>500 escenarios</b> fuera de servicio y ampliación a <b>+700 escenarios estables</b>.</li>
+          <li data-en="Tutor of the “Basic Automation Testing” course at Crowdar Academy.">Tutor del curso “Basic Automation Testing” en Crowdar Academy.</li>
         </ul>
         <details>
-          <summary>Ver proyectos</summary>
+          <summary data-en="View projects">Ver proyectos</summary>
           <div class="proj">
-            <div class="proj-title">Banco Galicia – Digital Channel (QE)<small>Nov 2025 – Actualidad</small></div>
-            <div class="proj-desc">Banca – Quality Engineering de canales digitales</div>
-            <ul><li>Datos de prueba y virtualización de servicios con Parasoft Virtualize.</li><li>Performance con JMeter y Performance Center; observabilidad con Grafana.</li><li>Skills con IA para procesar CSV y generar reportes HTML automáticos.</li></ul>
+            <div class="proj-title" data-en="Banco Galicia – Digital Channel (QE)<small>Nov 2025 – Present</small>">Banco Galicia – Digital Channel (QE)<small>Nov 2025 – Actualidad</small></div>
+            <div class="proj-desc" data-en="Banking – Quality Engineering for digital channels">Banca – Quality Engineering de canales digitales</div>
+            <ul><li data-en="Test data and service virtualization with Parasoft Virtualize.">Datos de prueba y virtualización de servicios con Parasoft Virtualize.</li><li data-en="Performance testing with JMeter and Performance Center; observability with Grafana.">Performance con JMeter y Performance Center; observabilidad con Grafana.</li><li data-en="AI-powered skills to process CSV files and generate automated HTML reports.">Skills con IA para procesar CSV y generar reportes HTML automáticos.</li></ul>
           </div>
           <div class="proj">
-            <div class="proj-title">Claro – EV Stealth<small>Ago 2024 – Oct 2025</small></div>
-            <div class="proj-desc">Telecomunicaciones – automatización End-to-End</div>
-            <ul><li>E2E con Cucumber/Gherkin sobre Lippia (Java), CI con Jenkins.</li><li>Pruebas de performance con Locust.</li></ul>
+            <div class="proj-title" data-en="Claro – EV Stealth<small>Aug 2024 – Oct 2025</small>">Claro – EV Stealth<small>Ago 2024 – Oct 2025</small></div>
+            <div class="proj-desc" data-en="Telecommunications – End-to-End test automation">Telecomunicaciones – automatización End-to-End</div>
+            <ul><li data-en="E2E with Cucumber/Gherkin on Lippia (Java), CI with Jenkins.">E2E con Cucumber/Gherkin sobre Lippia (Java), CI con Jenkins.</li><li data-en="Performance testing with Locust.">Pruebas de performance con Locust.</li></ul>
           </div>
           <div class="proj">
             <div class="proj-title">Lippia Test Manager<small>Jun 2023 – Jul 2024</small></div>
-            <div class="proj-desc">Producto propio de Crowdar para gestión de pruebas</div>
-            <ul><li>Escalado de la suite a +700 escenarios; regresión programada en GitLab CI; performance con K6.</li></ul>
+            <div class="proj-desc" data-en="Crowdar’s in-house test management product">Producto propio de Crowdar para gestión de pruebas</div>
+            <ul><li data-en="Scaled the suite to 700+ scenarios; scheduled regression in GitLab CI; performance with K6.">Escalado de la suite a +700 escenarios; regresión programada en GitLab CI; performance con K6.</li></ul>
           </div>
           <div class="proj">
             <div class="proj-title">Universidad Austral<small>Jun 2023 – Jul 2024</small></div>
-            <div class="proj-desc">Educación – reportes administrativos</div>
-            <ul><li>Automatización con Cucumber/Gherkin sobre Lippia; CI en Azure DevOps.</li></ul>
+            <div class="proj-desc" data-en="Education – administrative reporting site">Educación – reportes administrativos</div>
+            <ul><li data-en="Automation with Cucumber/Gherkin on Lippia; CI in Azure DevOps.">Automatización con Cucumber/Gherkin sobre Lippia; CI en Azure DevOps.</li></ul>
           </div>
         </details>
         <div class="chips"><span class="chip">Playwright</span><span class="chip">JMeter</span><span class="chip">Grafana</span><span class="chip">Lippia</span><span class="chip">K6</span><span class="chip">Locust</span><span class="chip">GitLab CI</span></div>
@@ -492,8 +496,8 @@
         <div class="job-head"><h3>Castor Transformación Digital</h3><span class="when">Nov 2022 – Nov 2025</span></div>
         <div class="job-role">QA Automation Engineer (Freelance)</div>
         <ul>
-          <li><b>GMA Metaldom</b> (industria/logística): framework <b>Playwright + TypeScript desde cero</b>, +100 casos E2E de flujo crítico, CI/CD en Azure DevOps.</li>
-          <li><b>Reportes-MED</b> (Smart City Medellín): automatización web y mobile con Serenity BDD (Screenplay), Appium y BrowserStack.</li>
+          <li data-en="<b>GMA Metaldom</b> (industry/logistics): <b>Playwright + TypeScript framework built from scratch</b>, 100+ business-critical E2E cases, CI/CD in Azure DevOps."><b>GMA Metaldom</b> (industria/logística): framework <b>Playwright + TypeScript desde cero</b>, +100 casos E2E de flujo crítico, CI/CD en Azure DevOps.</li>
+          <li data-en="<b>Reportes-MED</b> (Medellín Smart City): web and mobile automation with Serenity BDD (Screenplay), Appium and BrowserStack."><b>Reportes-MED</b> (Smart City Medellín): automatización web y mobile con Serenity BDD (Screenplay), Appium y BrowserStack.</li>
         </ul>
         <div class="chips"><span class="chip">Playwright</span><span class="chip">TypeScript</span><span class="chip">Appium</span><span class="chip">BrowserStack</span><span class="chip">Azure DevOps</span></div>
       </div></div>
@@ -502,8 +506,8 @@
         <div class="job-head"><h3>BetWarrior</h3><span class="when">Nov 2022 – May 2023</span></div>
         <div class="job-role">Jr QA Automation Engineer</div>
         <ul>
-          <li>Automatización web y mobile con Serenity BDD (Screenplay) y Appium para nuevas plataformas de apuestas online.</li>
-          <li>Pruebas de API con Karate DSL y validaciones de backend; seguimiento de defectos en Jira.</li>
+          <li data-en="Web and mobile automation with Serenity BDD (Screenplay) and Appium for new online betting platforms.">Automatización web y mobile con Serenity BDD (Screenplay) y Appium para nuevas plataformas de apuestas online.</li>
+          <li data-en="API testing with Karate DSL and backend validation; defect tracking in Jira.">Pruebas de API con Karate DSL y validaciones de backend; seguimiento de defectos en Jira.</li>
         </ul>
         <div class="chips"><span class="chip">Serenity BDD</span><span class="chip">Appium</span><span class="chip">Karate DSL</span><span class="chip">Jira</span></div>
       </div></div>
@@ -512,8 +516,8 @@
         <div class="job-head"><h3>SpeedUpTech</h3><span class="when">May 2022 – Oct 2022</span></div>
         <div class="job-role">QA Automation Engineer</div>
         <ul>
-          <li>Diseño de escenarios manuales y automatizados; UI con Playwright y Serenity BDD.</li>
-          <li>APIs REST con Karate DSL, Postman y Newman, integradas en Jenkins.</li>
+          <li data-en="Designed manual and automated test scenarios; UI automation with Playwright and Serenity BDD.">Diseño de escenarios manuales y automatizados; UI con Playwright y Serenity BDD.</li>
+          <li data-en="REST API testing with Karate DSL, Postman and Newman, integrated with Jenkins.">APIs REST con Karate DSL, Postman y Newman, integradas en Jenkins.</li>
         </ul>
         <div class="chips"><span class="chip">Playwright</span><span class="chip">Karate DSL</span><span class="chip">Newman</span><span class="chip">Jenkins</span></div>
       </div></div>
@@ -523,35 +527,35 @@
 
 <section id="certificaciones" class="alt">
   <div class="wrap">
-    <span class="eyebrow">// formación</span>
-    <h2>Certificaciones y cursos</h2>
-    <p class="sub">Aprendizaje continuo para mantenerme al día con las herramientas del ecosistema.</p>
+    <span class="eyebrow" data-en="// education">// formación</span>
+    <h2 data-en="Certifications &amp; training">Certificaciones y cursos</h2>
+    <p class="sub" data-en="Continuous learning to stay current with the testing ecosystem.">Aprendizaje continuo para mantenerme al día con las herramientas del ecosistema.</p>
     <div class="certs">
       <div class="cert reveal"><span class="yr">2022</span><div><b>ISTQB® Certified Tester Foundation Level (CTFL)</b><span>ISTQB</span></div></div>
       <div class="cert reveal"><span class="yr">2025</span><div><b>Karate DSL: API Automation and Performance from Zero to Hero</b><span>Artem Bondar</span></div></div>
-      <div class="cert reveal"><span class="yr">2025</span><div><b>Dominando Playwright con TypeScript: E2E Testing moderno</b><span>The Free Range Tester · Udemy</span></div></div>
+      <div class="cert reveal"><span class="yr">2025</span><div><b data-en="Mastering Playwright with TypeScript: Modern E2E Testing">Dominando Playwright con TypeScript: E2E Testing moderno</b><span>The Free Range Tester · Udemy</span></div></div>
       <div class="cert reveal"><span class="yr">2024</span><div><b>Site Reliability Operations</b><span>Crowdar Academy</span></div></div>
-      <div class="cert reveal"><span class="yr">2024</span><div><b>CI/CD para Testers: Jenkins, GitHub Actions a fondo</b><span>The Free Range Tester · Udemy</span></div></div>
-      <div class="cert reveal"><span class="yr">2022</span><div><b>Pruebas de API con Postman</b><span>Udemy</span></div></div>
-      <div class="cert reveal"><span class="yr">2022</span><div><b>Pruebas en contextos ágiles, exploratoria e introducción a las pruebas</b><span>Nadia Cavallieri</span></div></div>
+      <div class="cert reveal"><span class="yr">2024</span><div><b data-en="CI/CD for Testers: Jenkins and GitHub Actions in Depth">CI/CD para Testers: Jenkins, GitHub Actions a fondo</b><span>The Free Range Tester · Udemy</span></div></div>
+      <div class="cert reveal"><span class="yr">2022</span><div><b data-en="API Testing with Postman">Pruebas de API con Postman</b><span>Udemy</span></div></div>
+      <div class="cert reveal"><span class="yr">2022</span><div><b data-en="Testing in Agile Contexts, Exploratory Testing and Introduction to Testing">Pruebas en contextos ágiles, exploratoria e introducción a las pruebas</b><span>Nadia Cavallieri</span></div></div>
     </div>
     <div class="extra">
-      <div class="cert reveal"><span class="yr">🎓</span><div><b>Técnico en Electrónica</b><span>E.T. N°17 Brigadier Gral. Cornelio Saavedra · 2006 – 2011</span></div></div>
-      <div class="cert reveal"><span class="yr">🗣</span><div><b>Idiomas</b><span>Español nativo · Inglés intermedio alto (B2)</span></div></div>
+      <div class="cert reveal"><span class="yr">🎓</span><div><b data-en="Electronics Technician (Technical High School Diploma)">Técnico en Electrónica</b><span>E.T. N°17 Brigadier Gral. Cornelio Saavedra · 2006 – 2011</span></div></div>
+      <div class="cert reveal"><span class="yr">🗣</span><div><b data-en="Languages">Idiomas</b><span data-en="Spanish: native · English: B2 (professional working proficiency)">Español nativo · Inglés intermedio alto (B2)</span></div></div>
     </div>
   </div>
 </section>
 
 <section id="contacto" class="contact">
   <div class="wrap reveal">
-    <span class="eyebrow">// contacto</span>
-    <h2>¿Hablamos?</h2>
-    <p class="sub">Si buscás alguien que lleve la calidad de tu producto al siguiente nivel, escribime.</p>
+    <span class="eyebrow" data-en="// contact">// contacto</span>
+    <h2 data-en="Let's talk">¿Hablamos?</h2>
+    <p class="sub" data-en="If you're looking for someone to take your product's quality to the next level, get in touch.">Si buscás alguien que lleve la calidad de tu producto al siguiente nivel, escribime.</p>
     <div class="cta">
       <a class="btn primary" href="mailto:matiasfama92@gmail.com">✉ matiasfama92@gmail.com</a>
       <a class="btn" href="https://www.linkedin.com/in/famamatias" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="btn" href="https://github.com/FamaMatias" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="btn" href="assets/CV_Matias_Sebastian_Fama.pdf" download>Descargar CV</a>
+      <a class="btn cv-link" href="assets/CV_Matias_Sebastian_Fama.pdf" download data-en="Download CV">Descargar CV</a>
     </div>
   </div>
 </section>
@@ -561,8 +565,33 @@
 </footer>
 
 <script>
+  const root = document.documentElement;
+
+  // Idioma ES / EN
+  const I18N_META = {
+    es: { title: 'Matías Famá · Senior QA Automation Engineer | SDET', cv: 'assets/CV_Matias_Sebastian_Fama.pdf',
+          desc: 'Portfolio de Matías Sebastián Famá, Senior QA Automation Engineer / SDET. Playwright, TypeScript, Java, Karate, K6, JMeter, CI/CD.' },
+    en: { title: 'Matías Famá · Senior QA Automation Engineer | SDET', cv: 'assets/EN_CV_Matias_Sebastian_Fama.pdf',
+          desc: 'Portfolio of Matías Sebastián Famá, Senior QA Automation Engineer / SDET. Playwright, TypeScript, Java, Karate, K6, JMeter, CI/CD.' }
+  };
+  const tEls = [...document.querySelectorAll('[data-en]')];
+  tEls.forEach(el => el.dataset.es = el.innerHTML);
+  const langBtn = document.getElementById('lang');
+  const setLang = l => {
+    tEls.forEach(el => el.innerHTML = el.dataset[l]);
+    root.lang = l;
+    document.title = I18N_META[l].title;
+    document.querySelector('meta[name="description"]').content = I18N_META[l].desc;
+    document.querySelectorAll('.cv-link').forEach(a => a.href = I18N_META[l].cv);
+    langBtn.innerHTML = l === 'es' ? '<b>ES</b><span>&nbsp;/ EN</span>' : '<span>ES /&nbsp;</span><b>EN</b>';
+    localStorage.setItem('lang', l);
+  };
+  const urlLang = new URLSearchParams(location.search).get('lang');
+  setLang(['es', 'en'].includes(urlLang) ? urlLang : (localStorage.getItem('lang') || (navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en')));
+  langBtn.onclick = () => setLang(root.lang === 'es' ? 'en' : 'es');
+
   // Tema claro / oscuro
-  const root = document.documentElement, themeBtn = document.getElementById('theme');
+  const themeBtn = document.getElementById('theme');
   const setTheme = t => { root.dataset.theme = t; themeBtn.textContent = t === 'light' ? '☾' : '☀'; localStorage.setItem('theme', t); };
   setTheme(localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
   themeBtn.onclick = () => setTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
